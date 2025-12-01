@@ -27,7 +27,7 @@ import Compras from "./component/compras/Compras";
 
 import NuevoUsuario from "./component/usuarios/NuevoUsuario";
 
-// Creamos un componente interno para poder usar el hook useLocation
+
 const ContenidoPrincipal = () => {
     
     const location = useLocation();
@@ -37,15 +37,10 @@ const ContenidoPrincipal = () => {
 
     return (
         <Fragment>
-            <Header/>
-            
-            {/* Si es login quitamos la clase grid para que se centre solo */}
-            <div className={`contenedor contenido-principal ${!esLogin ? 'grid' : ''}`}>
-                
-                {/* Solo mostramos Navegacion si NO es login */}
+            <Header/>     
+            <div className={`contenedor contenido-principal ${!esLogin ? 'grid' : ''}`}>       
                 { !esLogin && <Navegacion/> }
-
-                {/* Si es login, no usamos col-9, usamos ancho completo */}
+                
                 <main className={`caja-contenido ${!esLogin ? 'col-9' : ''}`}>  
                     <Routes>  
                         <Route path='/' element={<Inicio />} /> 
